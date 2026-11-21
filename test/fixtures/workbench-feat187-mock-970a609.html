@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>更换工作区文件夹样稿</title>
+<link rel="stylesheet" href="assets/workbench-mock.css">
+<style>
+:root { --page:#101114; --dim:#9aa1b2; --rule:#2a2d35; --err:#ff7b72; }
+:root[data-theme=light] { --page:#f3f4f7; --dim:#5b6273; --rule:#dde1ea; --err:#cf222e; }
+body { background:var(--page); }
+.shell { max-width:1320px; margin:0 auto; padding:32px 20px 80px; display:grid; gap:32px; }
+.shell > * { min-width:0; }
+h1 { font-size:24px; margin:0 0 8px; font-weight:600; }
+.sub { margin:0; color:var(--dim); font-size:14px; line-height:1.7; max-width:840px; }
+.sub + .sub { margin-top:8px; }
+ul.sub { padding-left:20px; display:grid; gap:4px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.chips button { min-height:26px; padding:0 9px; font-size:12px; border:1px solid var(--rule); border-radius:6px; background:transparent; color:var(--dim); }
+.chips button[aria-pressed=true] { color:var(--text); background:var(--surface); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap:28px; }
+figure { margin:0; display:grid; gap:8px; align-content:start; }
+figcaption { font-size:14px; font-weight:500; }
+.note { font-size:12px; color:var(--dim); line-height:1.6; margin:0; }
+/* 对话框和文件夹行：照 11-17 工作区文件夹和权限样稿（已经做出来的那版） */
+.dialog { width:560px; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:20px 22px; display:grid; gap:16px; }
+.dialog.narrow { width:420px; padding:16px; }
+.dialog .top { display:flex; align-items:flex-start; gap:8px; }
+.dialog .top h2 { margin:0; font-size:18px; font-weight:600; display:flex; align-items:center; gap:6px; }
+.dialog .top h2 svg { width:14px; height:14px; color:var(--muted); }
+.dialog .top p { margin:4px 0 0; font-size:13px; color:var(--muted); }
+.dialog .top button.icon-button { margin-left:auto; border-color:transparent; background:transparent; color:var(--muted); }
+.dialog h3 { margin:0; font-size:14px; font-weight:500; }
+.folders { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.folder { display:grid; grid-template-columns:16px minmax(0,1fr) auto auto; gap:10px; align-items:center; padding:10px 12px; border-bottom:1px solid var(--line); font-size:13px; }
+.folder svg { width:16px; height:16px; color:var(--secondary); }
+.folder .path { min-width:0; display:grid; gap:2px; }
+.folder .path b { font-weight:400; color:var(--text); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; white-space:normal; word-break:break-all; }
+.folder .path span { font-size:12px; color:var(--muted); }
+.folder .path span.warn { color:var(--warn-text); }
+.folder .tag { font-size:12px; color:var(--muted); white-space:nowrap; }
+.folder button { min-height:24px; padding:0 9px; font-size:12px; white-space:nowrap; }
+.add { display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--surface); font-size:13px; color:var(--text); }
+.add svg { width:16px; height:16px; }
+.record { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; padding:0 12px 10px 38px; margin-top:-4px; border-bottom:1px solid var(--line); font-size:12px; color:var(--muted); }
+.record b { font-weight:400; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+.record button { min-height:24px; padding:0 9px; font-size:12px; }
+/* 选好新位置以后的面板：照「添加文件夹」选好以后那块 */
+.move { display:grid; gap:10px; padding:12px; background:var(--surface); border-bottom:1px solid var(--line); font-size:13px; }
+.move .line b { font-weight:400; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; word-break:break-all; }
+.move .kind { font-size:12px; color:var(--secondary); line-height:1.6; }
+.move h4 { font-size:12px; font-weight:500; color:var(--text); }
+.move ul { margin:2px 0 0; padding-left:18px; font-size:12px; color:var(--secondary); line-height:1.7; }
+.move .tip { font-size:12px; color:var(--muted); line-height:1.6; }
+.move .block ul { color:var(--err); }
+.move .btns { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+/* 重新打开 DSH 以后的提示：照 DSH 归档会话后的提示（带「撤销」） */
+.toast { display:flex; align-items:center; gap:10px; width:480px; max-width:100%; padding:10px 10px 10px 14px; border-radius:12px; background:var(--raised); border:1px solid var(--line); box-shadow:0 8px 24px #0006; font-size:13px; }
+.toast .msg { flex:1; min-width:0; line-height:1.5; }
+.toast .msg b { font-weight:400; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; word-break:break-all; }
+.toast svg { width:16px; height:16px; flex:none; }
+.toast .ok { color:var(--secondary); }
+.toast .bad { color:var(--warn-text); }
+.toast button { min-height:26px; padding:0 9px; font-size:12px; white-space:nowrap; }
+.confirm { width:400px; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:grid; gap:12px; font-size:13px; }
+.confirm h2 { font-size:16px; font-weight:600; }
+.confirm p { color:var(--secondary); line-height:1.6; }
+.confirm .btns { display:flex; gap:8px; justify-content:flex-end; }
+.dialog, .confirm, .toast { max-width:100%; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <!-- ui-guard:skip-start -->
+    <h1>feat#187 更换工作区文件夹（会话一起搬）</h1>
+    <p class="sub">入口在工作区设置里（右键左栏的工作区 →「工作区设置…」，11-17 已经做出来的那个对话框），主文件夹那一行加「更换文件夹…」。选好新位置以后，在同一个对话框里看会搬哪些、哪些不会跟过去，再点「退出并迁移」：DSH 关闭，工作台在 App 外面把会话搬过去，用 App 自己的代码核对无误后重新打开 DSH；核对没通过就自动撤销。搬之前自动备份，搬完可以撤销。App 开着时没法搬，原因在设计说明第 1 节。</p>
+    <p class="sub"><b>我定的，不同意就说：</b></p>
+    <ul class="sub">
+      <li>入口只放在工作区设置里，右键菜单不加新项（11-17 定过「菜单里只加『工作区设置…』一项」）。</li>
+      <li>选的新位置如果已经是另一个工作区，就并进去；不是，就把这个工作区改到那里。不另外让你选「搬」还是「并」。</li>
+      <li>工作台记下的检查点、记忆和工作区信任跟着改；MCP 项目规则、放行规则、网页发布只列出来，不替你改。</li>
+      <li>撤销放在两处：重新打开后的提示里，和工作区设置主文件夹下面那一行。撤销同样要退出 DSH。在新位置接着聊过以后就不能撤销了。</li>
+      <li>迁移记录（备份）留 30 天，之后移到废纸篓。</li>
+    </ul>
+    <p class="sub"><b>还在试的：</b>点「退出并迁移」后能不能由工作台让 DSH 退出、迁移完能不能自动重新打开，chore#186 那个会话正在临时环境里试。做不到的话，按钮改成「开始」，下面提示「现在退出 DSH（⌘Q），迁移完会自动重新打开」。</p>
+    <!-- ui-guard:skip-end -->
+    <div class="chips"><button data-theme-go="dark" aria-pressed="true">深色</button><button data-theme-go="light" aria-pressed="false">浅色</button></div>
+  </header>
+
+  <section class="grid">
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>1 · 入口：工作区设置里的主文件夹</figcaption><!-- ui-guard:skip-end -->
+      <div class="dialog" role="dialog" aria-label="工作区设置">
+        <div class="top">
+          <div><h2>dsh_work <span data-icon-name="edit"></span></h2><p>管理这个工作区的文件夹，以及它的会话能写哪些文件夹。</p></div>
+          <button class="icon-button" aria-label="关闭"><span data-icon-name="close"></span></button>
+        </div>
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/dsh_work/</b><span>主文件夹</span></span><span class="tag">跟随会话权限</span><button>更换文件夹…</button></div>
+          <div class="add"><span data-icon-name="plus"></span>添加文件夹</div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">点「更换文件夹…」先打开系统的选择文件夹窗口，和「添加文件夹」一样。只有主文件夹那一行有这个按钮；子文件夹本身也是工作区，在它自己的设置里换。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>2 · 主文件夹不在了</figcaption><!-- ui-guard:skip-end -->
+      <div class="dialog" role="dialog" aria-label="工作区设置">
+        <div class="top">
+          <div><h2>dsh_work <span data-icon-name="edit"></span></h2><p>管理这个工作区的文件夹，以及它的会话能写哪些文件夹。</p></div>
+          <button class="icon-button" aria-label="关闭"><span data-icon-name="close"></span></button>
+        </div>
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/dsh_work/</b><span class="warn">这个文件夹不在了，可能已被移动或删除。</span></span><span class="tag">主文件夹</span><button class="primary">更换文件夹…</button></div>
+          <div class="add"><span data-icon-name="plus"></span>添加文件夹</div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">打开工作区设置时查一次主文件夹在不在，句子照 DSH 自己的「这个目录不在了。可能已被移动或删除。」。侧栏上的提示留给以后的「工作区体检」，这一期不做。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>3 · 选好新位置：改到一个新文件夹</figcaption><!-- ui-guard:skip-end -->
+      <div class="dialog" role="dialog" aria-label="工作区设置">
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/dsh_work/</b><span>主文件夹</span></span><span class="tag">跟随会话权限</span><span></span></div>
+          <div class="move">
+            <div class="line">已选择 <b>~/Documents/work/</b></div>
+            <div class="kind">这个文件夹还不是工作区。dsh_work 会改到这里，名字随文件夹改成 work，侧栏里还是这一组。</div>
+            <div><h4>一起迁移</h4><ul><li>会话 5 个（含已归档 1 个、分叉会话 1 个）</li><li>子智能体的会话 1 个</li><li>工作台记下的检查点、记忆和工作区信任</li></ul></div>
+            <div><h4>不会迁移</h4><ul><li>MCP 项目规则 1 条、放行规则 2 条、网页发布 1 个：需要的话之后手动修改</li></ul></div>
+            <div class="tip">旧对话里写过的路径不会改；在旧会话里接着聊时，模型要在新位置重新找文件。</div>
+            <div class="tip">迁移时要退出 DSH。点「退出并迁移」后 DSH 会关闭，迁移完自动重新打开，一般几秒钟。迁移前自动备份，完成后可以撤销。</div>
+            <div class="btns"><button>重新选择</button><button class="primary">退出并迁移</button></div>
+          </div>
+          <div class="add"><span data-icon-name="plus"></span>添加文件夹</div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">数字都来自预览（设计说明第 6 节的 counts、workbench、warnings）。「旧对话里写过的路径不会改」那句对应预览里总有的 old-paths-in-history。「不会迁移」为空时整段不显示。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>4 · 选好新位置：那里已经是另一个工作区，并进去</figcaption><!-- ui-guard:skip-end -->
+      <div class="dialog" role="dialog" aria-label="工作区设置">
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/dsh_work/</b><span>主文件夹</span></span><span class="tag">跟随会话权限</span><span></span></div>
+          <div class="move">
+            <div class="line">已选择 <b>~/Documents/work/</b></div>
+            <div class="kind">这个文件夹已经是工作区「work」（1 个会话）。dsh_work 的会话会并入，两组会话按创建时间排在一起；dsh_work 这一组从侧栏去掉，它的文件夹设置并到 work。</div>
+            <div><h4>一起迁移</h4><ul><li>会话 5 个（含已归档 1 个、分叉会话 1 个）</li><li>子智能体的会话 1 个</li><li>工作台记下的检查点、记忆和工作区信任</li></ul></div>
+            <div class="tip">旧对话里写过的路径不会改；在旧会话里接着聊时，模型要在新位置重新找文件。</div>
+            <div class="tip">迁移时要退出 DSH。点「退出并迁移」后 DSH 会关闭，迁移完自动重新打开，一般几秒钟。迁移前自动备份，完成后可以撤销。</div>
+            <div class="btns"><button>重新选择</button><button class="primary">退出并迁移</button></div>
+          </div>
+          <div class="add"><span data-icon-name="plus"></span>添加文件夹</div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">两组各自原来的顺序不变，交界处按创建时间新的在前，和 DSH 新建会话放最前一致（设计说明第 2 节）。原工作区是默认工作区时，默认工作区跟着改成 work。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>5 · 现在不能搬</figcaption><!-- ui-guard:skip-end -->
+      <div class="dialog" role="dialog" aria-label="工作区设置">
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/dsh_work/</b><span>主文件夹</span></span><span class="tag">跟随会话权限</span><span></span></div>
+          <div class="move">
+            <div class="line">已选择 <b>~/Documents/work/</b></div>
+            <div class="kind">这个文件夹还不是工作区。dsh_work 会改到这里，名字随文件夹改成 work，侧栏里还是这一组。</div>
+            <div class="block" role="alert"><h4>暂时不能迁移</h4><ul><li>会话「整理课程资料」正在运行，等它结束后再迁移。</li><li>有 1 个后台任务正在运行，等它结束后再迁移。</li></ul></div>
+            <div class="btns"><button>重新选择</button><button>重新检查</button><button class="primary" disabled>退出并迁移</button></div>
+          </div>
+          <div class="add"><span data-icon-name="plus"></span>添加文件夹</div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">阻碍按预览里 blockers 的 code 取文案，一条一行。别的阻碍：登记表有问题（「无法读取工作区登记表，不能迁移：{原因}」）、新位置已经有同一个会话、会话记录的格式认不出来。App 在运行（app-running）不列在这里，它就是「退出并迁移」这一步。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>6 · 搬完、重新打开 DSH 以后</figcaption><!-- ui-guard:skip-end -->
+      <div class="toast" role="status"><span class="ok" data-icon-name="check-circle"></span><span class="msg">dsh_work 已迁移到 <b>~/Documents/work/</b>，共 6 个会话。</span><button>撤销</button><button class="icon-button ghost" aria-label="关闭"><span data-icon-name="close"></span></button></div>
+      <div class="dialog" role="dialog" aria-label="工作区设置">
+        <div class="top">
+          <div><h2>work <span data-icon-name="edit"></span></h2><p>管理这个工作区的文件夹，以及它的会话能写哪些文件夹。</p></div>
+          <button class="icon-button" aria-label="关闭"><span data-icon-name="close"></span></button>
+        </div>
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder" style="border-bottom:none"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/work/</b><span>主文件夹</span></span><span class="tag">跟随会话权限</span><button>更换文件夹…</button></div>
+          <div class="record">11-19 17:30 从 <b>~/Documents/dsh_work/</b> 迁移过来。<button>撤销</button></div>
+          <div class="add"><span data-icon-name="plus"></span>添加文件夹</div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">上面是重新打开后左下角的提示，照 DSH 归档会话后带「撤销」的那种提示；关掉以后还能在工作区设置里撤销。在新位置接着聊过，或者过了 30 天，这一行改成「…迁移过来。」，没有「撤销」。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>7 · 没搬成</figcaption><!-- ui-guard:skip-end -->
+      <div class="toast" role="alert"><span class="bad" data-icon-name="warning"></span><span class="msg">迁移失败：迁移后核对会话内容不一致，已自动撤销，一切保持原样。</span><button>在文件夹显示</button><button class="icon-button ghost" aria-label="关闭"><span data-icon-name="close"></span></button></div>
+      <div class="toast" role="alert"><span class="bad" data-icon-name="warning"></span><span class="msg">未迁移：退出前工作区有变动。请在工作区设置里重新选择。</span><button class="icon-button ghost" aria-label="关闭"><span data-icon-name="close"></span></button></div>
+      <!-- ui-guard:skip-start --><p class="note">都在重新打开 DSH 后提示一次，工作区设置里不留。「在文件夹显示」打开这次的迁移记录。另外两种：等 DSH 退出超时（「未迁移：等待 DSH 退出超时。」），上次迁移到一半被打断、下次打开时已恢复原样（「上次更换没有完成，已恢复原样。」）；后一种的做法等小进程的试验结果再定。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>8 · 撤销</figcaption><!-- ui-guard:skip-end -->
+      <div class="confirm" role="dialog" aria-label="撤销这次更换">
+        <h2>撤销这次更换？</h2>
+        <p>会退出 DSH，把这 6 个会话和工作台的数据恢复到更换之前，再重新打开。文件不会移动；旧文件夹不在的话，撤销后这个工作区会显示「这个文件夹不在了」。</p>
+        <div class="btns"><button>取消</button><button class="primary">退出并撤销</button></div>
+      </div>
+      <div class="confirm" role="dialog" aria-label="不能撤销">
+        <h2>不能撤销这次更换</h2>
+        <p>迁移后，会话「整理课程资料」在新位置有了新内容，撤销会丢失这些内容。</p>
+        <div class="btns"><button class="primary">关闭</button></div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">撤销和搬一样要先退出 DSH，同样先核对、对不上就停下。第二个框是预览发现搬后会话变过（changed-since-move）时的样子。</p><!-- ui-guard:skip-end -->
+    </figure>
+
+    <figure>
+      <!-- ui-guard:skip-start --><figcaption>9 · 窄窗口（420 像素）</figcaption><!-- ui-guard:skip-end -->
+      <div class="dialog narrow" role="dialog" aria-label="工作区设置">
+        <h3>文件夹</h3>
+        <div class="folders">
+          <div class="folder"><span data-icon-name="folder-open"></span><span class="path"><b>~/Documents/dsh_work/</b><span>主文件夹</span></span><span class="tag">跟随会话权限</span><span></span></div>
+          <div class="move">
+            <div class="line">已选择 <b>~/Documents/work/</b></div>
+            <div class="kind">这个文件夹还不是工作区。dsh_work 会改到这里，名字随文件夹改成 work，侧栏里还是这一组。</div>
+            <div><h4>一起迁移</h4><ul><li>会话 5 个（含已归档 1 个、分叉会话 1 个）</li><li>子智能体的会话 1 个</li><li>工作台记下的检查点、记忆和工作区信任</li></ul></div>
+            <div class="tip">迁移时要退出 DSH。点「退出并迁移」后 DSH 会关闭，迁移完自动重新打开，一般几秒钟。迁移前自动备份，完成后可以撤销。</div>
+            <div class="btns"><button>重新选择</button><button class="primary">退出并迁移</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- ui-guard:skip-start --><p class="note">路径太长时折行，按钮不换行。</p><!-- ui-guard:skip-end -->
+    </figure>
+  </section>
+</div>
+
+<script src="assets/workbench-mock.js"></script>
+<script>
+  const press = value => document.querySelectorAll('[data-theme-go]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeGo === value)))
+  document.querySelectorAll('[data-theme-go]').forEach(b => b.addEventListener('click', () => { document.documentElement.dataset.theme = b.dataset.themeGo; press(b.dataset.themeGo) }))
+</script>
+</body>
+</html>

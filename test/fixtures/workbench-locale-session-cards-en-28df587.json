@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "New session cards",
+    "description": "When the model thinks a task belongs in its own session, a card appears at the end of the turn; a session starts only when you choose Start, and it reports back to this session when it stops. Adds the propose_session tool for the model."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "git-commands": {
+    "zh": {
+      "title": "提交和变更请求命令",
+      "description": "注册 `/commit`、`/push`、`/pr`、`/fix-ci` 四条斜杠命令。命令只发一条用户消息，让模型去做，审批照常。"
+    },
+    "en": {
+      "title": "Commit and change request commands",
+      "description": "Registers the slash commands /commit, /push, /pr and /fix-ci. Each sends one user message and lets the model do the work; approvals work as usual."
+    }
+  },
+  "tool-discovery": {
+    "zh": {
+      "title": "工具按需出现",
+      "description": "启用后默认作用于标准模式。顶层会话首请求只声明常驻工具和 `workbench_discover_tools`，其余工具由模型按需检索、选入。"
+    },
+    "en": {
+      "title": "On-demand tools",
+      "description": "When enabled, applies to Standard mode by default. The first request declares only resident tools and workbench_discover_tools; the model searches for and selects the rest on demand."
+    }
+  }
+}

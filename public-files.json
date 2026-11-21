@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "directory": "dsh-ui-guard",
+  "sourceFiles": [
+    "public-files.json",
+    "scripts/public-release.mjs",
+    "scripts/privacy.mjs",
+    "test/fixtures",
+    "test/advice.test.mjs",
+    "test/app-location.test.mjs",
+    "test/dictionaries.test.mjs",
+    "test/guard.test.mjs",
+    "test/index-cache.test.mjs",
+    "test/plugin-repo.test.mjs",
+    "test/public-release.test.mjs",
+    "test/strings-sweep.test.mjs",
+    "test/support",
+    "test/temp-cleanup.test.mjs"
+  ],
+  "packageFiles": {
+    ".": [
+      "index.mjs",
+      "bin",
+      "lib",
+      "README.md",
+      "README.en.md",
+      "LICENSE"
+    ]
+  }
+}

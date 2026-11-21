@@ -1,0 +1,38 @@
+{
+  "name": "dsh-ui-guard",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "查 DSH 插件界面：图标只用 DSH 组件库的，界面文字用 DSH 已有的叫法，不做悬停工具，不往 DSH 头部加按钮。",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "dsh-ui-guard": "bin/dsh-ui-guard.mjs",
+    "dsh-terms": "bin/dsh-terms.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "bin",
+    "lib",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "export:public": "node scripts/public-release.mjs export",
+    "public:check": "node scripts/public-release.mjs check",
+    "public:sync": "node scripts/public-release.mjs sync"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Miint-Sunny/dsh-ui-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Miint-Sunny/dsh-ui-guard/issues"
+  },
+  "homepage": "https://github.com/Miint-Sunny/dsh-ui-guard#readme"
+}

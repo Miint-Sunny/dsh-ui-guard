@@ -272,3 +272,20 @@ test('11-06 workbench 用量卡片叫「今天的用量」，报出来；改成�
   assert.doesNotMatch(messages(checkSource('src/client/usage-copy.js', fixed)), /写「今日用量」/)
 })
 
+test('12-05 workbench 今日用量卡片的提示写「已用完」「相差较大」、句号结尾，报出来；改成 DSH 的「已用尽」、写明比较对象、去掉句号不再报', () => {
+  const source = fixture('workbench-usage-card-tips-6504903.js')
+  const found = messages(checkSource('src/client/usage-copy.js', source))
+  assert.match(found, /已用完.*写「已用尽」/)
+  assert.match(found, /相差较大.*偏离近 14 天基线/)
+  assert.match(found, /priceMissingTip.*只有一句的悬停提示是短语，结尾不加句号/)
+  const fixed = source.replace('与近 {days} 天的基线相差较大', '偏离近 {days} 天基线')
+    .replace('{window} {percent}，已用完，{time} 重置', '{window} 已用尽 · {time} 重置')
+    .replace('无价格信息，未计入估算费用。', '无价格信息，未计入估算费用')
+  const after = messages(checkSource('src/client/usage-copy.js', fixed))
+  assert.doesNotMatch(after, /写「已用尽」|偏离近 14 天基线|结尾不加句号/)
+})
+
+test('两句以上的悬停提示照常用句号分句，不报', () => {
+  const source = "export const MOVE_ZH = {\n  'move.quitTip': '迁移需要退出 DSH：DSH 关闭后开始迁移，完成后自动重新打开。迁移前自动备份，完成后可撤销。',\n}\n"
+  assert.doesNotMatch(messages(checkSource('src/client/workspace-move-copy.js', source)), /结尾不加句号/)
+})

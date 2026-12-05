@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "private": true,
   "description": "查 DSH 插件界面：图标只用 DSH 组件库的，界面文字用 DSH 已有的叫法，不做悬停工具，不往 DSH 头部加按钮。",

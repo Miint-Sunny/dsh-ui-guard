@@ -21,6 +21,7 @@ Checks compare against the DSH App installed under `/Applications`: the tool rea
 6. **Attach screenshots when delivering.** Whether a control looks good alongside DSH's UI and avoids clashes cannot be judged statically. After any UI change, capture screenshots in the App at both desktop and narrow widths and include them in the delivery notes along with which icons were chosen.
 7. **Mockups follow the same rules as the live UI.** HTML mockups prepared for review must also use DSH wording and DSH icons, keep text at least 12 px, and avoid hover-only content. Write mockups as static HTML so text can be inspected. Place review notes between `<!-- ui-guard:skip-start -->` and `<!-- ui-guard:skip-end -->`, and mark real sample data such as session titles or workspace names with the `data-content` attribute. Mark a superseded mockup on its first line with `<!-- ui-guard:skip-page 已被 <filename> 取代 -->`.
 8. **Align icons with adjacent text** (to avoid vertical misalignment with same-line text). The vertical centers of the icon and its adjacent text must differ by at most 1 px. A common cause is SVG baseline alignment: set `display:inline-flex; align-items:center; line-height:0` on the wrapper and `display:block` on the `<svg>`. Since source inspection cannot verify rendering, run `lib/icon-offset.browser.js` in the rendered page before delivery, verify `off` is empty, and include the result in the report. Measure both mockups and live pages.
+9. **A one-sentence tooltip is a phrase and ends without a period.** Dictionary keys ending in `Tip` are tooltips; tooltips with two or more sentences keep their periods. Separate a value from its time with " · ", not a comma: write 「本周 40% · 12-11 00:00 重置」, not 「本周 40%，12-11 00:00 重置」, and end 「{models} 无价格信息，未计入估算费用」 without a period.
 
 ## Rule summary
 
@@ -45,7 +46,7 @@ Add this entry to `package.json`, run `npm install` once, and commit the generat
 
 ```json
 "devDependencies": {
-  "dsh-ui-guard": "https://github.com/Miint-Sunny/dsh-ui-guard/releases/download/v0.1.0/dsh-ui-guard-0.1.0.tgz"
+  "dsh-ui-guard": "https://github.com/Miint-Sunny/dsh-ui-guard/releases/download/v0.1.1/dsh-ui-guard-0.1.1.tgz"
 }
 ```
 

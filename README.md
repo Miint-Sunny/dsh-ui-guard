@@ -21,6 +21,7 @@ DSH 插件集合（dsh-one-whale、dsh-workbench、dsh-model-settings、dsh-plug
 6. **交付时附截图。** 和 DSH 的控件放在一起好不好看、会不会打架，机器判断不了。改了界面就在 App 里截桌面宽度和窄宽度的图，连同选了哪些图标一起附在交付记录里供审阅。
 7. **样稿和界面守同一套规矩。** 供审阅的样稿也要用 DSH 的叫法、DSH 的图标，字不小于 12px，内容不靠悬停才出现。样稿写成静态 HTML 才查得到文字。审阅说明放在 `<!-- ui-guard:skip-start -->` 和 `<!-- ui-guard:skip-end -->` 之间，会话标题、工作区名这类真实数据写在带 `data-content` 属性的元素里。被新样稿取代的旧样稿，第一行写 `<!-- ui-guard:skip-page 已被 <文件名> 取代 -->`。
 8. **图标和旁边的文字对齐**（避免图标与同行文字错位）。图标中心和同一行文字中心差不超过 1px。常见原因是 svg 按基线排：外层写 `display:inline-flex; align-items:center; line-height:0`，svg 写 `display:block`。源码看不出来，交付前在渲染好的页面里跑 `lib/icon-offset.browser.js`，`off` 要是空的，把结果写进报告。样稿和真实页面都要量。
+9. **只有一句的悬停提示是短语，结尾不加句号。** 字典里键名以 `Tip` 结尾的就是悬停提示；两句以上的照常用句号分句。值和时间之间也不用逗号，用「 · 」分隔：写「本周 40% · 12-11 00:00 重置」，不写「本周 40%，12-11 00:00 重置」；「{models} 无价格信息，未计入估算费用」结尾不加句号。
 
 ## 规则表
 
@@ -45,7 +46,7 @@ DSH 插件集合（dsh-one-whale、dsh-workbench、dsh-model-settings、dsh-plug
 
 ```json
 "devDependencies": {
-  "dsh-ui-guard": "https://github.com/Miint-Sunny/dsh-ui-guard/releases/download/v0.1.0/dsh-ui-guard-0.1.0.tgz"
+  "dsh-ui-guard": "https://github.com/Miint-Sunny/dsh-ui-guard/releases/download/v0.1.1/dsh-ui-guard-0.1.1.tgz"
 }
 ```
 
